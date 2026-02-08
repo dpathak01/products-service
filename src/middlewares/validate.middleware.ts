@@ -3,14 +3,7 @@ import type { ZodSchema } from 'zod';
 
 export const validate =
   (schema: ZodSchema) =>
-  (req: Request, res: Response, next: NextFunction) => {
-    try {
-      req.body = schema.parse(req.body);
-      next();
-    } catch (err: any) {
-      return res.status(400).json({
-        message: 'Validation failed',
-        errors: err.errors
-      });
-    }
+  (req: Request, _res: Response, next: NextFunction): void => {
+    req.body = schema.parse(req.body);
+    next();
   };

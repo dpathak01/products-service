@@ -4,14 +4,13 @@ export const swaggerSpec = swaggerJSDoc({
   definition: {
     openapi: '3.0.3',
     info: {
-      title: 'Auth Service API',
+      title: 'Products Service',
       version: '1.0.0',
-      description: 'Authentication & Authorization microservice'
+      description: 'Products microservice'
     },
     servers: [
       {
-        url: 'http://localhost:4000',
-        description: 'Local'
+        url: 'http://localhost:4001'
       }
     ],
     components: {
@@ -24,7 +23,5 @@ export const swaggerSpec = swaggerJSDoc({
       }
     }
   },
-
-  // 👇 VERY IMPORTANT
   apis: ['src/**/*.routes.ts']
 });

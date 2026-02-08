@@ -1,31 +1,24 @@
 import jwt from 'jsonwebtoken';
 import type { Request, Response, NextFunction } from 'express';
 import { jwtConfig } from '../config/jwt.js';
-import type { JwtPayload } from '../modules/auth/auth.types.js';
+
+export interface JwtPayload {
+  sub: string;
+  role: 'USER' | 'ADMIN';
+}
 
 export const authenticate = (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
-  const authHeader = req.headers.authorization;
-  const token = authHeader?.startsWith('Bearer ')
-    ? authHeader.split(' ')[1]
-    : undefined;
-
-  if (!token) {
-    return res.status(401).json({ message: 'Unauthorized' });
-  }
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.sendStatus(401);
 
   try {
-    const decoded = jwt.verify(
-      token,
-      jwtConfig.accessSecret
-    ) as JwtPayload;
-
-    req.user = decoded;
+    req.user = jwt.verify(token, jwtConfig.accessSecret) as JwtPayload;
     next();
   } catch {
-    return res.status(401).json({ message: 'Invalid token' });
+    res.sendStatus(401);
   }
 };

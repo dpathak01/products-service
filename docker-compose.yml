@@ -1,0 +1,27 @@
+services:
+  products:
+    build: .
+    container_name: products_service
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/products_db
+      - JWT_ACCESS_SECRET=supersecretaccess
+      - JWT_REFRESH_SECRET=supersecretrefresh
+      - JWT_ACCESS_EXPIRES=15m
+      - JWT_REFRESH_EXPIRES=7d
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7.0
+    container_name: mongo_products
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_products_data:/data/db
+
+volumes:
+  mongo_products_data:

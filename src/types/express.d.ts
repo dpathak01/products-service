@@ -1,4 +1,4 @@
-import type { JwtPayload } from '../modules/auth/auth.types.js';
+import type { JwtPayload } from '../middlewares/auth.middleware.js';
 
 declare global {
   namespace Express {
